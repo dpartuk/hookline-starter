@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: hookline
+  datasource:
+    url: jdbc:h2:mem:hookline;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+
+hookline:
+  sample-events:
+    enabled: true
+    interval-ms: 2000
+  retry:
+    base-delay: 10s
+    max-delay: 1h
+    max-elapsed: 24h
+
+logging:
+  level:
+    com.example.hookline: INFO
